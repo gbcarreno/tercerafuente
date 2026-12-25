@@ -7,32 +7,44 @@
   <!-- FAVICON -->
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
-  
+
   <style>
-    /* CARGA DE LA FUENTE LOCAL DESDE /fonts/ */
+    /* CARGA DE FUENTES LOCALES DESDE /fonts/ */
+    @font-face {
+      font-family: 'LeagueGothicCondensed';
+      src: url('/fonts/LeagueGothic_Condensed-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     @font-face {
       font-family: 'CourierPrimeCustom';
       src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
       font-weight: 400;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'CourierPrimeCustom';
       src: url('/fonts/CourierPrime-Bold.ttf') format('truetype');
       font-weight: 700;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'CourierPrimeCustom';
       src: url('/fonts/CourierPrime-Italic.ttf') format('truetype');
       font-weight: 400;
       font-style: italic;
+      font-display: swap;
     }
     @font-face {
       font-family: 'CourierPrimeCustom';
       src: url('/fonts/CourierPrime-BoldItalic.ttf') format('truetype');
       font-weight: 700;
       font-style: italic;
+      font-display: swap;
     }
 
     * {
@@ -44,7 +56,7 @@
       min-height: 100vh;
       background-color: #121212;
       color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       display: flex;
       flex-direction: column;
     }
@@ -67,10 +79,12 @@
     }
 
     .brand h1 {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-family: 'LeagueGothicCondensed', 'Arial Narrow', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
       color: #ffffff;
       margin: 0;
     }
@@ -81,7 +95,7 @@
     }
 
     .brand span.tagline {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 0.8rem;
       color: #777777;
       border-left: 1px solid #333333;
@@ -100,9 +114,11 @@
     }
 
     nav a {
+      font-family: 'LeagueGothicCondensed', 'Arial Narrow', sans-serif;
       color: #aaaaaa;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -113,20 +129,25 @@
 
     nav a.active {
       color: #ffffff;
-      font-weight: 600;
       border-bottom: 2px solid #00e676;
       padding-bottom: 4px;
     }
 
     nav .disabled {
+      font-family: 'LeagueGothicCondensed', 'Arial Narrow', sans-serif;
       color: #444444;
       cursor: not-allowed;
-      font-size: 0.9rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     nav .disabled::after {
       content: " (Pronto)";
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 0.7rem;
+      text-transform: none;
+      letter-spacing: 0;
       color: #555555;
     }
 
@@ -179,14 +200,6 @@
       animation-play-state: paused;
     }
 
-    .teleprompter-badge {
-      color: #00e676;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin-right: 1.5rem;
-      padding-left: 1rem;
-    }
-
     .teleprompter-dot {
       color: #00e676;
       margin: 0 0.8rem;
@@ -198,7 +211,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* ANIMACIÓN CON ACELERACIÓN DE HARDWARE GPU */
     @keyframes teleprompter {
       0% {
         transform: translate3d(0, 0, 0);
@@ -219,6 +231,7 @@
       flex-direction: column;
       gap: 3.5rem;
       background: transparent;
+      line-height: 1.7;
     }
 
     /* PIE DE PÁGINA (FOOTER) */
@@ -228,7 +241,7 @@
       padding: 2.5rem 2rem 2rem;
       margin-top: auto;
       width: 100%;
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
     }
 
     .footer-container {
@@ -242,30 +255,27 @@
     }
 
     .footer-title {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-family: 'LeagueGothicCondensed', 'Arial Narrow', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: #ffffff;
-      letter-spacing: -0.02em;
       margin-right: 0.5rem;
     }
 
     .footer-desc {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
       color: #888888;
       font-size: 0.85rem;
     }
 
     .footer-meta p {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
-      font-size: 0.8rem !important;
-      color: #888888 !important;
-      margin-bottom: 0.4rem !important;
-      line-height: 1.5 !important;
+      font-size: 0.8rem;
+      color: #888888;
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
     }
 
     .footer-meta a {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
       color: #aaaaaa;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -277,7 +287,6 @@
     }
 
     .footer-copy {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
       font-size: 0.75rem;
       color: #555555;
       letter-spacing: 0.05em;
@@ -304,7 +313,7 @@
       }
 
       nav a, nav .disabled {
-        font-size: 0.85rem;
+        font-size: 1rem;
       }
 
       main {
@@ -348,7 +357,7 @@
     </nav>
   </header>
 
-<!-- BANNER TIPO TELEPROMPTER -->
+  <!-- BANNER TIPO TELEPROMPTER -->
   <div class="memorial-banner" title="Pasa el cursor para pausar la cinta">
     <div class="memorial-track">
       <!-- BUCLE 1 -->
