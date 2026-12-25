@@ -255,15 +255,23 @@
       text-align: center;
     }
 
+    .footer-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
     .footer-title {
       font-family: 'LeagueGothicCondensed', 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
       font-weight: 400;
       font-style: italic;
       font-size: 1.65rem;
-      line-height: 0.95;
+      line-height: 1;
       text-transform: uppercase;
       color: #ffffff;
       letter-spacing: 0.03em;
+      padding-right: 0.15em;
       margin-right: 0.5rem;
     }
 
@@ -271,6 +279,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
       color: #888888;
       font-size: 0.85rem;
+      line-height: 1.2;
     }
 
     .footer-meta p {
@@ -330,6 +339,10 @@
 
       footer {
         padding: 2rem 1rem;
+      }
+
+      .footer-brand {
+        justify-content: center;
       }
     }
 
@@ -391,7 +404,7 @@
     <div class="footer-container">
       <div class="footer-brand">
         <span class="footer-title">TERCERA FUENTE</span>
-        <span class="footer-desc">INVESTIGACIÓN Y NARRATIVAS INDEPENDIENTES</span>
+        <span class="footer-desc">Investigación y narrativas independientes.</span>
       </div>
 
       <div class="footer-meta">
