@@ -51,6 +51,7 @@
     body, html {
       background-color: #121212;
       color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       max-width: 100%;
       overflow-x: clip;
       min-height: 100vh;
@@ -150,23 +151,21 @@
       max-width: 720px;
       margin: 3.5rem auto;
       padding: 0 1.5rem;
-      line-height: 1.8;
+      line-height: 1.75;
       background: transparent;
     }
 
     h1, h2, h3, h4 {
-      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-      letter-spacing: -0.02em;
-    }
-
-    h2 {
       font-family: 'LeagueGothicCondensed', 'CourierPrimeCustom', "Courier New", Courier, monospace;
       font-style: italic;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      font-weight: 400;
+    }
+
+    h2 {
       line-height: 0.95;
       font-size: 2.6rem;
-      font-weight: 400;
       color: #ffffff;
       margin-bottom: 1.5rem;
       border-bottom: 1px solid #222222;
@@ -174,16 +173,17 @@
     }
 
     h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
+      line-height: 1;
+      font-size: 1.85rem;
       color: #00e676;
       margin: 2.5rem 0 1rem 0;
     }
 
     p {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #dddddd;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      line-height: 1.75;
       margin-bottom: 1.4rem;
       text-align: justify;
     }
@@ -202,9 +202,9 @@
     }
 
     .canales-lista li {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #dddddd;
-      font-size: 1.02rem;
+      font-size: 1rem;
       margin-bottom: 0.9rem;
       line-height: 1.6;
     }
@@ -338,8 +338,12 @@
         font-size: 2.1rem;
       }
 
+      h3 {
+        font-size: 1.6rem;
+      }
+
       p {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         text-align: justify;
         text-justify: inter-word;
       }
