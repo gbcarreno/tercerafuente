@@ -1,787 +1,406 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TERCERA FUENTE — Investigación y narrativas independientes</title>
-
-<!-- FAVICON -->
-
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-
-
-<style>
-
-/* CARGA DE LA FUENTE LOCAL DESDE /fonts/ */
-
-@font-face {
-
-font-family: 'CourierPrimeCustom';
-
-src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
-
-font-weight: 400;
-
-font-style: normal;
-
-}
-
-@font-face {
-
-font-family: 'CourierPrimeCustom';
-
-src: url('/fonts/CourierPrime-Bold.ttf') format('truetype');
-
-font-weight: 700;
-
-font-style: normal;
-
-}
-
-@font-face {
-
-font-family: 'CourierPrimeCustom';
-
-src: url('/fonts/CourierPrime-Italic.ttf') format('truetype');
-
-font-weight: 400;
-
-font-style: italic;
-
-}
-
-@font-face {
-
-font-family: 'CourierPrimeCustom';
-
-src: url('/fonts/CourierPrime-BoldItalic.ttf') format('truetype');
-
-font-weight: 700;
-
-font-style: italic;
-
-}
-
-
-
-{
-box-sizing: border-box;
-
-margin: 0;
-
-padding: 0;
-
-}
-
-body, html {
-
-min-height: 100vh;
-
-background-color: #121212;
-
-color: #ffffff;
-
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-display: flex;
-
-flex-direction: column;
-
-}
-
-
-
-/* BARRA DE NAVEGACIÓN SUPERIOR */
-
-header.site-header {
-
-background-color: #0d0d0d;
-
-border-bottom: 1px solid #222222;
-
-padding: 1rem 2rem;
-
-display: flex;
-
-justify-content: space-between;
-
-align-items: center;
-
-width: 100%;
-
-}
-
-
-
-.brand {
-
-display: flex;
-
-align-items: center;
-
-gap: 0.8rem;
-
-}
-
-
-
-.brand h1 {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-font-size: 1.25rem;
-
-font-weight: 700;
-
-letter-spacing: -0.02em;
-
-color: #ffffff;
-
-margin: 0;
-
-}
-
-
-
-.brand h1 a {
-
-color: inherit;
-
-text-decoration: none;
-
-}
-
-
-
-.brand span.tagline {
-
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-font-size: 0.8rem;
-
-color: #777777;
-
-border-left: 1px solid #333333;
-
-padding-left: 0.8rem;
-
-text-transform: uppercase;
-
-letter-spacing: 0.05em;
-
-}
-
-
-
-nav ul {
-
-display: flex;
-
-list-style: none;
-
-gap: 1.8rem;
-
-align-items: center;
-
-margin: 0;
-
-padding: 0;
-
-}
-
-
-
-nav a {
-
-color: #aaaaaa;
-
-font-size: 0.9rem;
-
-font-weight: 500;
-
-text-decoration: none;
-
-transition: color 0.2s ease;
-
-}
-
-
-
-nav a:hover {
-
-color: #ffffff;
-
-}
-
-
-
-nav a.active {
-
-color: #ffffff;
-
-font-weight: 600;
-
-border-bottom: 2px solid #00e676;
-
-padding-bottom: 4px;
-
-}
-
-
-
-nav .disabled {
-
-color: #444444;
-
-cursor: not-allowed;
-
-font-size: 0.9rem;
-
-}
-
-
-
-nav .disabled::after {
-
-content: " (Pronto)";
-
-font-size: 0.7rem;
-
-color: #555555;
-
-}
-
-
-
-/* BANNER TIPO TELEPROMPTER OPTIMIZADO Y FLUIDO */
-
-.memorial-banner {
-
-background-color: #0d0d0d;
-
-border-bottom: 1px solid #222222;
-
-border-top: 1px solid #1a1a1a;
-
-overflow: hidden;
-
-white-space: nowrap;
-
-padding: 0.65rem 0;
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-font-size: 0.85rem;
-
-color: #aaaaaa;
-
-display: flex;
-
-position: relative;
-
-width: 100%;
-
-}
-
-
-
-.memorial-banner::before,
-
-.memorial-banner::after {
-
-content: "";
-
-position: absolute;
-
-top: 0;
-
-width: 50px;
-
-height: 100%;
-
-z-index: 2;
-
-pointer-events: none;
-
-}
-
-
-
-.memorial-banner::before {
-
-left: 0;
-
-background: linear-gradient(to right, #0d0d0d, transparent);
-
-}
-
-
-
-.memorial-banner::after {
-
-right: 0;
-
-background: linear-gradient(to left, #0d0d0d, transparent);
-
-}
-
-
-
-.memorial-track {
-
-display: flex;
-
-flex-shrink: 0;
-
-white-space: nowrap;
-
-will-change: transform;
-
-animation: teleprompter 22s linear infinite;
-
-}
-
-
-
-.memorial-banner:hover .memorial-track {
-
-animation-play-state: paused;
-
-}
-
-
-
-.teleprompter-badge {
-
-color: #00e676;
-
-font-weight: 700;
-
-letter-spacing: 0.1em;
-
-margin-right: 1.5rem;
-
-padding-left: 1rem;
-
-}
-
-
-
-.teleprompter-dot {
-
-color: #00e676;
-
-margin: 0 0.8rem;
-
-font-weight: 700;
-
-}
-
-
-
-.teleprompter-item {
-
-color: #dddddd;
-
-letter-spacing: 0.02em;
-
-}
-
-
-
-/* ANIMACIÓN CON ACELERACIÓN DE HARDWARE GPU */
-
-@keyframes teleprompter {
-
-0% {
-
-transform: translate3d(0, 0, 0);
-
-}
-
-100% {
-
-transform: translate3d(-50%, 0, 0);
-
-}
-
-}
-
-
-
-/* CONTENIDO PRINCIPAL */
-
-main {
-
-flex: 1;
-
-width: 100%;
-
-max-width: 1000px;
-
-margin: 0 auto;
-
-padding: 3rem 1.5rem;
-
-display: flex;
-
-flex-direction: column;
-
-gap: 3.5rem;
-
-background: transparent;
-
-}
-
-
-
-/* PIE DE PÁGINA (FOOTER) */
-
-footer {
-
-background-color: #0d0d0d;
-
-border-top: 1px solid #222222;
-
-padding: 2.5rem 2rem 2rem;
-
-margin-top: auto;
-
-width: 100%;
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
-
-}
-
-
-
-.footer-container {
-
-max-width: 1000px;
-
-margin: 0 auto;
-
-display: flex;
-
-flex-direction: column;
-
-align-items: center;
-
-gap: 1.2rem;
-
-text-align: center;
-
-}
-
-
-
-.footer-title {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-font-weight: 700;
-
-font-size: 1.1rem;
-
-color: #ffffff;
-
-letter-spacing: -0.02em;
-
-margin-right: 0.5rem;
-
-}
-
-
-
-.footer-desc {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-color: #888888;
-
-font-size: 0.85rem;
-
-}
-
-
-
-.footer-meta p {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
-
-font-size: 0.8rem !important;
-
-color: #888888 !important;
-
-margin-bottom: 0.4rem !important;
-
-line-height: 1.5 !important;
-
-}
-
-
-
-.footer-meta a {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-color: #aaaaaa;
-
-text-decoration: underline;
-
-text-underline-offset: 3px;
-
-transition: color 0.2s ease;
-
-}
-
-
-
-.footer-meta a:hover {
-
-color: #00e676;
-
-}
-
-
-
-.footer-copy {
-
-font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
-
-font-size: 0.75rem;
-
-color: #555555;
-
-letter-spacing: 0.05em;
-
-text-transform: uppercase;
-
-margin-top: 0.5rem;
-
-}
-
-
-
-/* ADAPTABILIDAD MÓVIL (RESPONSIVE) */
-
-@media (max-width: 640px) {
-
-header.site-header {
-
-flex-direction: column;
-
-gap: 1rem;
-
-padding: 1rem;
-
-}
-
-
-
-.brand span.tagline {
-
-display: none;
-
-}
-
-
-
-nav ul {
-
-gap: 1rem;
-
-flex-wrap: wrap;
-
-justify-content: center;
-
-}
-
-
-
-nav a, nav .disabled {
-
-font-size: 0.85rem;
-
-}
-
-
-
-main {
-
-padding: 2rem 1rem;
-
-}
-
-
-
-footer {
-
-padding: 2rem 1rem;
-
-}
-
-}
-
-
-
-@media (min-width: 768px) {
-
-.footer-container {
-
-flex-direction: row;
-
-justify-content: space-between;
-
-align-items: flex-start;
-
-text-align: left;
-
-}
-
-.footer-copy {
-
-margin-top: 0;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERCERA FUENTE — Investigación y narrativas independientes</title>
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  
+  <style>
+    /* CARGA DE LA FUENTE LOCAL DESDE /fonts/ */
+    @font-face {
+      font-family: 'LeagueGothicCondensed';
+      src: url('/fonts/LeagueGothic_Condensed-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'CourierPrimeCustom';
+      src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'CourierPrimeCustom';
+      src: url('/fonts/CourierPrime-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'CourierPrimeCustom';
+      src: url('/fonts/CourierPrime-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'CourierPrimeCustom';
+      src: url('/fonts/CourierPrime-BoldItalic.ttf') format('truetype');
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      min-height: 100vh;
+      background-color: #121212;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* BARRA DE NAVEGACIÓN SUPERIOR */
+    header.site-header {
+      background-color: #0d0d0d;
+      border-bottom: 1px solid #222222;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand h1 {
+      font-family: 'LeagueGothicCondensed', 'CourierPrimeCustom', "Courier New", Courier, monospace;
+      font-size: 1.85rem;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .brand h1 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand span.tagline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.8rem;
+      color: #777777;
+      border-left: 1px solid #333333;
+      padding-left: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.8rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: #aaaaaa;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    nav a.active {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom: 2px solid #00e676;
+      padding-bottom: 4px;
+    }
+
+    nav .disabled {
+      color: #444444;
+      cursor: not-allowed;
+      font-size: 0.9rem;
+    }
+
+    nav .disabled::after {
+      content: " (Pronto)";
+      font-size: 0.7rem;
+      color: #555555;
+    }
+
+    /* BANNER TIPO TELEPROMPTER OPTIMIZADO Y FLUIDO */
+    .memorial-banner {
+      background-color: #0d0d0d;
+      border-bottom: 1px solid #222222;
+      border-top: 1px solid #1a1a1a;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.65rem 0;
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      color: #aaaaaa;
+      display: flex;
+      position: relative;
+      width: 100%;
+    }
+
+    .memorial-banner::before,
+    .memorial-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 50px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .memorial-banner::before {
+      left: 0;
+      background: linear-gradient(to right, #0d0d0d, transparent);
+    }
+
+    .memorial-banner::after {
+      right: 0;
+      background: linear-gradient(to left, #0d0d0d, transparent);
+    }
+
+    .memorial-track {
+      display: flex;
+      flex-shrink: 0;
+      white-space: nowrap;
+      will-change: transform;
+      animation: teleprompter 22s linear infinite;
+    }
+
+    .memorial-banner:hover .memorial-track {
+      animation-play-state: paused;
+    }
+
+    .teleprompter-badge {
+      color: #00e676;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-right: 1.5rem;
+      padding-left: 1rem;
+    }
+
+    .teleprompter-dot {
+      color: #00e676;
+      margin: 0 0.8rem;
+      font-weight: 700;
+    }
+
+    .teleprompter-item {
+      color: #dddddd;
+      letter-spacing: 0.02em;
+    }
+
+    /* ANIMACIÓN CON ACELERACIÓN DE HARDWARE GPU */
+    @keyframes teleprompter {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+      background: transparent;
+    }
+
+    /* PIE DE PÁGINA (FOOTER) */
+    footer {
+      background-color: #0d0d0d;
+      border-top: 1px solid #222222;
+      padding: 2.5rem 2rem 2rem;
+      margin-top: auto;
+      width: 100%;
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
+    }
+
+    .footer-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-right: 0.5rem;
+    }
+
+    .footer-desc {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      color: #888888;
+      font-size: 0.85rem;
+    }
+
+    .footer-meta p {
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace !important;
+      font-size: 0.8rem !important;
+      color: #888888 !important;
+      margin-bottom: 0.4rem !important;
+      line-height: 1.5 !important;
+    }
+
+    .footer-meta a {
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
+      color: #aaaaaa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-meta a:hover {
+      color: #00e676;
+    }
+
+    .footer-copy {
+      font-family: 'CourierPrimeCustom', "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      color: #555555;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    /* ADAPTABILIDAD MÓVIL (RESPONSIVE) */
+    @media (max-width: 640px) {
+      header.site-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .brand span.tagline {
+        display: none;
+      }
+
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a, nav .disabled {
+        font-size: 0.85rem;
+      }
+
+      main {
+        padding: 2rem 1rem;
+      }
+
+      footer {
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .footer-copy {
+        margin-top: 0;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="brand">
+      <h1><a href="https://tercerafuente.org/">TERCERA FUENTE</a></h1>
+      <span class="tagline">Investigación y narrativas independientes</span>
+    </div>
 
-
-<!-- BARRA DE NAVEGACIÓN -->
-
-<header class="site-header">
-
-<div class="brand">
-
-<h1><a href="https://tercerafuente.org/">TERCERA FUENTE</a></h1>
-
-<span class="tagline">Investigación y narrativas independientes</span>
-
-</div>
-
-
-
-<nav>
-
-<ul>
-
-<li><a href="https://tercerafuente.org/" class="active">Explorar</a></li>
-
-<li><span class="disabled">Archivo</span></li>
-
-<li><span class="disabled">RAF</span></li>
-
-<li><a href="/sobre/">Sobre el proyecto</a></li>
-
-</ul>
-
-</nav>
-
-</header>
-
-
+    <nav>
+      <ul>
+        <li><a href="https://tercerafuente.org/" class="active">Explorar</a></li>
+        <li><span class="disabled">Archivo</span></li>
+        <li><span class="disabled">RAF</span></li>
+        <li><a href="/sobre/">Sobre el proyecto</a></li>
+      </ul>
+    </nav>
+  </header>
 
 <!-- BANNER TIPO TELEPROMPTER -->
+  <div class="memorial-banner" title="Pasa el cursor para pausar la cinta">
+    <div class="memorial-track">
+      <!-- BUCLE 1 -->
+      <span class="teleprompter-item">«Este sentimiento es el amor de los hombres, es el hecho de sufrir con los sufrimientos ajenos.» — Errico Malatesta</span>
+      <span class="teleprompter-dot">///</span>
+      <span class="teleprompter-item">||RAF: Resistencia y Autonomia para el Futuro||</span>
+      <span class="teleprompter-dot">///</span>
 
-<div class="memorial-banner" title="Pasa el cursor para pausar la cinta">
+      <!-- BUCLE 2 -->
+      <span class="teleprompter-item">«Este sentimiento es el amor de los hombres, es el hecho de sufrir con los sufrimientos ajenos.» — Errico Malatesta</span>
+      <span class="teleprompter-dot">///</span>
+      <span class="teleprompter-item">||RAF: Resistencia y Autonomia para el Futuro||</span>
+      <span class="teleprompter-dot">///</span>
+    </div>
+  </div>
 
-<div class="memorial-track">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+  </main>
 
-<!-- BUCLE 1 -->
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-title">TERCERA FUENTE</span>
+        <span class="footer-desc">Investigación y narrativas independientes.</span>
+      </div>
 
-<span class="teleprompter-item">«Este sentimiento es el amor de los hombres, es el hecho de sufrir con los sufrimientos ajenos.» — Errico Malatesta</span>
+      <div class="footer-meta">
+        <p>Infraestructura en <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
+        <p>Información bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank">CC BY-SA 4.0</a>.</p>
+      </div>
 
-<span class="teleprompter-dot">///</span>
+      <div class="footer-copy">
+        <span>© <span id="year"></span> Tercera Fuente</span>
+      </div>
+    </div>
+  </footer>
 
-<span class="teleprompter-item">||RAF: Resistencia y Autonomia para el Futuro||</span>
-
-<span class="teleprompter-dot">///</span>
-
-
-
-<!-- BUCLE 2 -->
-
-<span class="teleprompter-item">«Este sentimiento es el amor de los hombres, es el hecho de sufrir con los sufrimientos ajenos.» — Errico Malatesta</span>
-
-<span class="teleprompter-dot">///</span>
-
-<span class="teleprompter-item">||RAF: Resistencia y Autonomia para el Futuro||</span>
-
-<span class="teleprompter-dot">///</span>
-
-</div>
-
-</div>
-
-
-
-<!-- CONTENIDO PRINCIPAL -->
-
-<main>
-
-</main>
-
-
-
-<!-- PIE DE PÁGINA (FOOTER) -->
-
-<footer>
-
-<div class="footer-container">
-
-<div class="footer-brand">
-
-<span class="footer-title">TERCERA FUENTE</span>
-
-<span class="footer-desc">Investigación y narrativas independientes.</span>
-
-</div>
-
-
-
-<div class="footer-meta">
-
-<p>Infraestructura en <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.</p>
-
-<p>Información bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank">CC BY-SA 4.0</a>.</p>
-
-</div>
-
-
-
-<div class="footer-copy">
-
-<span>© <span id="year"></span> Tercera Fuente</span>
-
-</div>
-
-</div>
-
-</footer>
-
-
-
-<script>
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-</script>
-
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
-
 </html>
